@@ -201,7 +201,7 @@ search one of those in its place unless they ask for it. An answer that asks
 which city, or which of two places you sent, is a question for the user: ask
 it, then call again with one place. Send `lat`/`lng` only for "near me".
 
-On `rate_limited`, wait the seconds given and retry. On
+On `rate_limited` or `server_busy`, wait the seconds given and retry. On
 `insufficient_credits` or `quota_exceeded`, stop: the answer says what
 happened and what to do next.
 
@@ -268,7 +268,7 @@ or it will be rejected. For Anthropic, rename `parameters` to
           "type": "integer",
           "minimum": 1,
           "maximum": 400,
-          "description": "How many to return. Defaults to 20, in order; show them in that order, and leave this field out — the default is almost always the one to send.\n\nA smaller number does not come back sooner. The sentences are written in parallel and released in rank order, so the first card arrives at the same moment whether you asked for 12 or 50.\n\nSo send a number only when the person wants a short list — never to go faster, because there is no faster here."
+          "description": "How many to return. Defaults to 50, in order; show them in that order, and leave this field out — the default is almost always the one to send.\n\nA smaller number does not come back sooner. The sentences are written in parallel and released in rank order, so the first card arrives at the same moment whether you asked for 12 or 50.\n\nSo send a number only when the person wants a short list — never to go faster, because there is no faster here."
         },
         "cursor": {
           "type": "string",
