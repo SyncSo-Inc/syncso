@@ -148,6 +148,15 @@ Leave `limit` out: the answer is then as long as the request has answers —
 a page of 50 for a narrow request, up to 100 for a wide one. A smaller
 number does not come back sooner.
 
+Three things are yours to choose. Leave each out unless the ask calls for
+it: each makes the answer longer and costs more.
+
+- `effort`: how much comes back. `low` is the default, up to 100 results;
+  `medium` up to 150; `high` up to 200, the first 50 with a reason.
+- `reasons: true`: a sentence on each result saying why it fits them.
+- `include`: more on every result — `hosts` (who puts it on),
+  `audience_fit` (who it suits), `information` (practical notes), `tags`.
+
 ## Showing the answer
 
 Each row arrives finished, laid out as the card to show:
@@ -267,6 +276,28 @@ or it will be rejected. For Anthropic, rename `parameters` to
           "required": [
             "start"
           ]
+        },
+        "effort": {
+          "type": "string",
+          "enum": [
+            "low",
+            "medium",
+            "high"
+          ],
+          "description": "How much comes back. Left out it is `low`: up to 100 results. `medium`: up to 150. `high`: up to 200, read from further down what is on, the first 50 with a reason. More costs more."
+        },
+        "include": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "hosts",
+              "audience_fit",
+              "information",
+              "tags"
+            ]
+          },
+          "description": "More about each result, only when the person needs it: `hosts` (who puts it on), `audience_fit` (who it suits), `information` (the page's practical notes), `tags`. Left out, a result still has its time, place, price, link and picture."
         },
         "limit": {
           "type": "integer",
