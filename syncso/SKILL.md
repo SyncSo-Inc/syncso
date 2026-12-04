@@ -141,12 +141,12 @@ order is that judgement. Show them in the order given. Picking your
 favourites out of the middle discards the only part of the work you cannot
 redo from a list.
 
-An answer takes 8-12 seconds with reasons and 3-6 without.
+An answer takes about 4 to 7 seconds, and a few more when its rows carry
+reasons.
 
-Leave `limit` out: it is 20, and that is almost always the right ask. A
-smaller number does not come back sooner — the sentences are written in
-parallel and released in rank order, so the first card arrives at the same
-moment either way.
+Leave `limit` out: the answer is then as long as the request has answers —
+a page of 50 for a narrow request, up to 100 for a wide one. A smaller
+number does not come back sooner.
 
 ## Showing the answer
 
@@ -158,9 +158,15 @@ Each row arrives finished, laid out as the card to show:
     time · location · price
     [Book](the booking link)
 
-Pass them on in that shape and that order, all of them, top to bottom.
-Please don't reorder everything, and please don't investigate everything,
-because the user needs the results fast.
+Pass them on in that shape and that order, top to bottom. Please don't
+reorder everything, and please don't investigate everything, because the
+user needs the results fast.
+
+An answer is never shorter than 50 rows, so a request with few answers is
+filled out with what is nearest to it. The answer says so: its second line
+gives how many rows answer the request, and the rows after the heading
+NEAR IT, NOT ANSWERS TO IT are the rest. Those are what else is around,
+not what was asked for.
 
 A row may carry a sentence saying why it suits this person, or may not.
 When it does, use it as written — rewriting it costs the reader the
@@ -180,15 +186,13 @@ correct you before reading on.
 
 - **More**: the same `request` with the `cursor` from the last answer.
   Nothing else changed. An expired cursor means asking again without one.
+- **More to explore**: an answer ends with counts of what else is on: how
+  much of what was asked for there is, how much more across the whole city
+  or over the next week, and what types of thing are on in that place and
+  time. They are counts, not results.
 - **A change of mind** ("too far", "something cheaper", "actually Friday"):
   a new call with the change folded into `request`. Say the whole thing
   again, not just the correction.
-- **More about one row**: `get_details` with its id and
-  `kind: "experience"` — every row here is one, so there is nothing to
-  work out. It returns the whole schedule
-  rather than the next dates, the venue as a place, where else it is
-  listed. Several ids can go in one call. Do not paste what
-  it returns at the user: material for your paragraph, not the answer.
 
 ## When an answer is empty or fails
 
@@ -218,7 +222,7 @@ or it will be rejected. For Anthropic, rename `parameters` to
   {
     "type": "function",
     "name": "find_things_to_do",
-    "description": "The tool to reach for whenever someone asks what to do, where to go, what is on, or wants a day or an evening planned.\n\nSend what they said, in their words. When they named what they want, send just that: their tastes would pull the answer off the direction they chose. When the ask is open, add what you know about them that would change which plans are right — who they are, what they have liked, disliked or already done, who they are with. Either way, say what they cannot do or must avoid. One call. We read everything on in that window and that area — a thousand rows and more — and return the ones that fit, in order, each with a sentence saying why it is there.\n\nDO NOT split the request into searches, and do not re-rank or filter what comes back. The ordering is the answer: it was made by reading every candidate against this person's actual request, which is work no selection from a results list can redo. Show them in the order given.\n\nKeyword searches miss the local life — a Go night at a cafe, a running club, an origami meetup, a free park tour — because\nnone of it describes itself in the words anyone would search for. Reading every row is how those are found.\n\nNew York and the San Francisco Bay Area only for now. If they have not said which city, ask them first; an ask with no place is answered with that question.\n\n8-12 seconds for a screenful (the first 50 results) with reasons, 3-6 seconds without; a larger `limit` is what makes it slower.",
+    "description": "The tool to reach for whenever someone asks what to do, where to go, what is on, or wants a day or an evening planned.\n\nSend what they said, in their words. When they named what they want, send just that: their tastes would pull the answer off the direction they chose. When the ask is open, add what you know about them that would change which plans are right — who they are, what they have liked, disliked or already done, who they are with. Either way, say what they cannot do or must avoid. One call. We read everything on in that window and that area — a thousand rows and more — and return the ones that fit, in order.\n\nDO NOT split the request into searches, and do not re-rank or filter what comes back. The ordering is the answer: it was made by reading every candidate against this person's actual request, which is work no selection from a results list can redo. Show them in the order given.\n\nKeyword searches miss the local life — a Go night at a cafe, a running club, an origami meetup, a free park tour — because\nnone of it describes itself in the words anyone would search for. Reading every row is how those are found.\n\nNew York and the San Francisco Bay Area only for now. If they have not said which city, ask them first; an ask with no place is answered with that question.\n\nAbout 4 to 7 seconds, and a few more when the rows carry reasons.",
     "parameters": {
       "type": "object",
       "properties": {
@@ -268,7 +272,7 @@ or it will be rejected. For Anthropic, rename `parameters` to
           "type": "integer",
           "minimum": 1,
           "maximum": 400,
-          "description": "How many to return. Defaults to 50, in order; show them in that order, and leave this field out — the default is almost always the one to send.\n\nA smaller number does not come back sooner. The sentences are written in parallel and released in rank order, so the first card arrives at the same moment whether you asked for 12 or 50.\n\nSo send a number only when the person wants a short list — never to go faster, because there is no faster here."
+          "description": "How many to return. Leave it out: the answer is then as long as the request has answers — 50 for a narrow request, up to 100 for a wide one — in order. A smaller number does not come back sooner; send one only when the person wants a short list."
         },
         "cursor": {
           "type": "string",
@@ -276,50 +280,11 @@ or it will be rejected. For Anthropic, rename `parameters` to
         },
         "reasons": {
           "type": "boolean",
-          "description": "Leave this out: each result comes with a sentence saying why it fits, and that sentence is what to show the person. Send false only when you will not show it — the ranked results come back alone. A next page keeps the first page's choice."
+          "description": "Send true when you will show the person why each result fits: each row then carries a sentence saying so, and the answer takes a few seconds longer and costs a little more. Left out, rows come without one. A next page keeps the first page's choice."
         }
       },
       "required": [
         "request"
-      ]
-    }
-  },
-  {
-    "type": "function",
-    "name": "get_details",
-    "description": "The full record behind a search result, by its id. A search row is a summary; this is everything we hold about that one thing — its whole schedule rather than the next dates, the venue as a place rather than an address, and where else it is listed.\n\nCall it when the row in front of you does not answer what you are about to say. Several ids can go in one call. Not for pictures — the search row already carries the image URL, and this returns none.",
-    "parameters": {
-      "type": "object",
-      "properties": {
-        "items": {
-          "type": "array",
-          "minItems": 1,
-          "maxItems": 20,
-          "description": "The results to look up, up to 20 at once. One entry per id.",
-          "items": {
-            "type": "object",
-            "properties": {
-              "id": {
-                "type": "string",
-                "description": "The id shown on a search result."
-              },
-              "kind": {
-                "type": "string",
-                "enum": [
-                  "experience"
-                ],
-                "description": "Always experience."
-              }
-            },
-            "required": [
-              "id",
-              "kind"
-            ]
-          }
-        }
-      },
-      "required": [
-        "items"
       ]
     }
   }
