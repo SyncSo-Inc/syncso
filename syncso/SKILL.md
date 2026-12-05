@@ -21,7 +21,7 @@ metadata:
 SyncSo reads everything happening around this person — events, shows,
 classes, tours, markets, tastings — and answers what they should do. Use
 `find_things_to_do` whenever they ask what to do, where to go, what is on,
-or want a day or an evening planned. We cover New York and San Francisco for now — for
+or want a day or an evening planned. We cover New York and the San Francisco Bay Area for now — for
 anywhere else, say that rather than searching. If they have not said which
 city, ask them before searching.
 
@@ -208,7 +208,7 @@ correct you before reading on.
 Nothing on in that window and area means the window or the distance is the
 thing to widen — there is no second place to look. Adjust once, then tell
 the user what you asked for. An answer that says a place is outside the
-area we cover is neither empty nor a failure: we cover New York and San Francisco only
+area we cover is neither empty nor a failure: we cover New York and the San Francisco Bay Area only
 for now, and nothing was searched. Say that in a sentence, and do not
 search one of those in its place unless they ask for it. An answer that asks
 which city, or which of two places you sent, is a question for the user: ask
