@@ -173,9 +173,9 @@ user needs the results fast.
 
 An answer is never shorter than 50 rows, so a request with few answers is
 filled out with what is nearest to it. The answer says so: its second line
-gives how many rows answer the request, and the rows after the heading
-NEAR IT, NOT ANSWERS TO IT are the rest. Those are what else is around,
-not what was asked for.
+gives how many rows answer the request. Rows under MIGHT ANSWER IT answer
+part of it, or nothing confirms a condition the person set (a wheelchair, a
+diet). Rows under NEAR IT, NOT ANSWERS TO IT are what else is around.
 
 A row may carry a sentence saying why it suits this person, or may not.
 When it does, use it as written — rewriting it costs the reader the
