@@ -4,13 +4,13 @@
     "name": "SyncSo"
   },
   "metadata": {
-    "description": "Live New York events, shows, classes, tours, markets, music, theater, comedy, film, art, sports and nightlife — with dates, times, prices, booking links and images.",
+    "description": "Live New York and San Francisco Bay Area events, shows, classes, tours, markets, music, theater, comedy, film, art, sports and nightlife — with dates, times, prices, booking links and images.",
     "version": "2.0.0"
   },
   "plugins": [
     {
       "name": "syncso",
-      "description": "Live New York events, shows, classes, tours, markets, music, theater, comedy, film, art, sports and nightlife — with dates, times, prices, booking links and images.",
+      "description": "Live New York and San Francisco Bay Area events, shows, classes, tours, markets, music, theater, comedy, film, art, sports and nightlife — with dates, times, prices, booking links and images.",
       "source": "./"
     }
   ]
