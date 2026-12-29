@@ -103,12 +103,13 @@ whole surface.
 
 ## Coverage
 
-New York only, for now. More cities over the coming months.
+New York and the San Francisco Bay Area, for now. More cities over the coming
+months.
 
 Within it, everything: every category above, from the institutions down to the
 one-night thing in a room above a bar. Ask about anywhere else and the skill
 tells your model to say so rather than invent an answer — the same refusal to
-guess that makes the New York answers worth trusting.
+guess that makes these answers worth trusting.
 
 ## Links
 
